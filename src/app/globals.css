@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0e1017;
+  --color-ink-2: #1b1e27;
+  --color-brand: #e34626;
+  --color-brand-2: #c93a1d;
+  --color-muted: #535966;
+  --color-soft: #8a8f9c;
+  --color-line: #e7e8ec;
+  --color-mist: #fafafb;
+  --color-sun: #cb8903;
+  --color-sky: #0e95d8;
+  --color-grape: #a63df5;
+  --color-leaf: #0d9f6e;
+  --color-coral: #e94b35;
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-head: "Inter Variable", system-ui, sans-serif;
+  /* names used by the workspace screens */
+  --color-navy: #0e1017;
+  --color-navy-2: #1b1e27;
+  --color-blue: #e34626;
+  --color-bright: #e34626;
+  --color-cream: #fdf4ef;
+  --color-paper: #fafafb;
+}
+
+@utility serif { font-family: var(--font-head); font-weight: 600; letter-spacing: -0.015em; }
+
+@layer base {
+  body { @apply bg-white text-ink font-sans text-base antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; letter-spacing: -0.015em; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1184px] px-5 lg:px-6; }
+  .h1 { @apply font-head font-semibold text-[34px] leading-[1.1] tracking-tight md:text-[52px] lg:text-[68px] lg:leading-[1.08]; }
+  .h1-sm { @apply font-head font-semibold text-[34px] leading-[1.15] tracking-tight lg:text-[52px]; }
+  .h2 { @apply font-head font-semibold text-[32px] leading-[1.15] tracking-tight lg:text-[56px] lg:leading-[1.1]; }
+  .h3 { @apply font-head font-semibold text-[28px] leading-[1.18] tracking-tight lg:text-[40px]; }
+  .h4 { @apply font-head font-semibold text-[22px] leading-[1.3] lg:text-[28px]; }
+  .lead { @apply text-lg leading-[1.6] text-muted lg:text-xl; }
+  .btn, .btn-ghost, .btn-dark { @apply inline-flex h-[52px] items-center justify-center gap-3 rounded-full border font-head text-base font-semibold cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn { @apply border-brand-2 bg-brand px-7 text-white hover:bg-brand-2; }
+  .btn-ghost { @apply border-[#c4c8d0] bg-white/60 px-7 text-ink hover:border-ink; }
+  .btn-dark { @apply border-ink bg-ink px-7 text-white hover:bg-ink-2; }
+  .btn-arrow { @apply pr-2; }
+  .btn-arrow .dot { @apply grid size-9 place-items-center rounded-full bg-white text-brand transition-transform; }
+  .btn-arrow:hover .dot { transform: translateX(3px); }
+  .btn-sm { @apply h-11 text-[15px]; }
+  .btn-navy, .btn-outline { @apply inline-flex h-11 items-center justify-center gap-2 rounded-full border px-5 font-head text-sm font-semibold cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-navy { @apply border-brand-2 bg-brand text-white hover:bg-brand-2; }
+  .btn-outline { @apply border-[#c4c8d0] bg-white text-ink hover:border-ink; }
+  .chip { @apply inline-flex items-center gap-2 rounded-full bg-[#fdeeeb] px-4 py-1.5 font-head text-xs font-semibold uppercase tracking-wider text-brand; }
+  .card { @apply rounded-2xl border border-line bg-white p-6; }
+  .field { @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[15px] outline-none focus:border-brand; }
+  .label { @apply mb-1.5 block text-[13px] font-semibold text-muted; }
+  .hero-fade { background: linear-gradient(180deg, #fdf1e4 0%, #fff 100%); }
+  .dot-grid { background-image: radial-gradient(rgb(255 255 255 / .09) 1.5px, transparent 1.5px); background-size: 26px 26px; }
+  .prose-a { @apply text-[17px] leading-8 text-muted; }
+  .prose-a h2 { @apply font-head text-[28px] leading-9 text-ink mt-10 mb-3; }
+  .prose-a h3 { @apply font-head text-xl text-ink mt-6 mb-2; }
+  .prose-a p { @apply mb-4; }
+  .prose-a ul { @apply mb-4 list-disc pl-5; }
+  .table-a { @apply w-full border-collapse text-left text-sm; }
+  .table-a th { @apply border-b border-line px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-muted; }
+  .table-a td { @apply border-b border-line px-3 py-3 align-top; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise .6s ease both; }
+  html { scroll-behavior: smooth; }
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+}
