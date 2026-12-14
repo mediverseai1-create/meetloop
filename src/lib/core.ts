@@ -104,8 +104,8 @@ export async function buildContext(db: SupabaseClient, orgId: string, dealId?: s
   const m = pipelineMetrics(d.data ?? []);
   let budget = dealId ? 60_000 : 30_000;
   const callBlocks = (c.data ?? []).map((x) => {
-    let block = `CALL id=${x.id} deal=${x.deal_id ?? "-"} date=${x.call_date} title=${x.title}\n${JSON.stringify({ ...x.summary, fields: undefined, people: x.summary?.people })}`;
-    if (dealId && budget > 0) { const tr = x.transcript.slice(0, Math.min(budget, 12_000)); budget -= tr.length; block += `\nTRANSCRIPT EXCERPT:\n${tr}`; }
+    let block = `CALL id=${x.id} deal=${x.deal_id ?? "-"} date=${x.call_date} title=${x.title}\n${JSON.stringify(x.summary)}`;
+    if (budget > 0) { const tr = x.transcript.slice(0, Math.min(budget, dealId ? 12_000 : 4_000)); budget -= tr.length; block += `\nTRANSCRIPT EXCERPT:\n${tr}`; }
     return block;
   });
   return [
