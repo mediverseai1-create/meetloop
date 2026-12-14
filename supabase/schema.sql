@@ -428,3 +428,8 @@ begin
 end $$;
 create policy quota_read on quotas for select to authenticated using (is_member(org_id));
 create policy quota_admin on quotas for all to authenticated using (is_admin(org_id)) with check (is_admin(org_id) and exists (select 1 from memberships m where m.org_id = quotas.org_id and m.user_id = quotas.user_id));
+
+-- Table privileges. Some Supabase projects no longer grant these automatically. Row level security still limits the rows.
+grant usage on schema public to authenticated, service_role;
+grant all on all tables in schema public to authenticated, service_role;
+grant all on all sequences in schema public to authenticated, service_role;
