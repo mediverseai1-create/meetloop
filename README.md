@@ -23,7 +23,7 @@ Next.js 16, TypeScript, Tailwind 4, Supabase, Gemini, Stripe payment links.
 
 ## Deploying to Hostinger
 1. hPanel → Websites → Create site → **Web App** → Import Git repository → this repo, branch `main`.
-2. Framework preset **Next.js**, Node **22.x**, install `npm install`, build `npm run build`, start `npm start`.
+2. Framework preset **Next.js**, Node **22.x**, install `npm install`, build `npm run build` (uses Webpack: Hostinger cannot load the native compiler Turbopack needs), start `npm start`.
 3. Add every variable from `.env.example` **before the first build**. `NEXT_PUBLIC_*` values are baked in at build time, so redeploy after changing them.
 4. Connect the domain to the web app in hPanel and enable SSL. Set `NEXT_PUBLIC_SITE_URL` to `https://your-domain` and redeploy.
 5. Update the Supabase Site URL and redirect URLs to the domain.
