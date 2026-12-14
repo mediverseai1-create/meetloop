@@ -5,10 +5,10 @@ import { categories } from "@/content/integrations";
 import { Arrow } from "./Arrow";
 import { Visual, type VisualKind } from "./visuals";
 
-export const DemoButton = ({ label = "Schedule a demo", href = "/demo" }: { label?: string; href?: string }) => <Link href={href} className="btn btn-arrow">{label}<Arrow /></Link>;
+export const ArrowButton = ({ label, href }: { label: string; href: string }) => <Link href={href} className="btn btn-arrow">{label}<Arrow /></Link>;
 
-export const Buttons = ({ ghost = "Start for free", demo }: { ghost?: string; demo?: string }) => (
-  <div className="flex flex-wrap items-center justify-center gap-4"><DemoButton label={demo} /><Link href="/signup" className="btn-ghost">{ghost}</Link></div>
+export const Buttons = ({ label = "Start for free" }: { label?: string }) => (
+  <div className="flex flex-wrap items-center justify-center gap-4"><ArrowButton label={label} href="/signup" /></div>
 );
 
 export function Section({ children, tone = "white", className = "" }: { children: React.ReactNode; tone?: "white" | "mist" | "ink"; className?: string }) {
@@ -108,7 +108,7 @@ export function IntegrationBoard() {
           </div>
         ))}
       </div>
-      <div className="mt-10 text-center"><DemoButton label="Explore integrations" href="/integrations" /></div>
+      <div className="mt-10 text-center"><ArrowButton label="Explore integrations" href="/integrations" /></div>
     </Section>
   );
 }
@@ -132,7 +132,7 @@ export function Cta({ lines = ["What is stopping you", "from turning every", "co
         <div className="card !p-8 text-center shadow-xl">
           <p className="h4">Get started today.</p>
           <p className="mt-2 text-muted">Setting up a workspace takes about a minute.</p>
-          <div className="mt-6"><Buttons ghost="Sign up for free" /></div>
+          <div className="mt-6"><Buttons label="Sign up for free" /></div>
           <p className="mt-5 text-sm text-soft">No credit card is required for the Free plan.</p>
         </div>
       </div>

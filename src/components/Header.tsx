@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { menus, type NavColumn } from "@/content/nav";
 import { TONE } from "@/content/product";
 import { Logo } from "./Logo";
-import { Arrow } from "./Arrow";
 
 function Column({ c }: { c: NavColumn }) {
   const t = c.color ? TONE[c.color] : null;
@@ -69,8 +68,7 @@ export default function Header() {
           </div>
           <div className="flex items-center gap-2.5">
             <Link href="/login" className="mr-1 font-head text-[15px] font-medium hover:text-brand lg:mr-3">Login</Link>
-            <Link href="/demo" className="btn btn-arrow btn-sm !hidden !pl-5 xl:!inline-flex">Schedule a demo<Arrow /></Link>
-            <Link href="/signup" className="btn-ghost btn-sm !hidden !px-4 lg:!inline-flex">Sign up for free</Link>
+            <Link href="/signup" className="btn btn-sm whitespace-nowrap !hidden !px-4 lg:!inline-flex">Sign up for free</Link>
             <button className="grid size-11 cursor-pointer place-items-center rounded-full bg-[#f1f2f4] text-xl lg:hidden" onClick={() => setMobile(!mobile)} aria-label="Menu" aria-expanded={mobile}>{mobile ? "✕" : "☰"}</button>
           </div>
         </div>
@@ -92,7 +90,7 @@ export default function Header() {
             ))}
             <Link href="/pricing" className="block border-b border-line py-3 font-head font-semibold">Pricing</Link>
             <Link href="/agentic-platform/agent-builder" className="block border-b border-line py-3 font-head font-semibold">Agents</Link>
-            <div className="mt-5 grid gap-3"><Link href="/demo" className="btn">Schedule a demo</Link><Link href="/signup" className="btn-ghost">Sign up for free</Link></div>
+            <div className="mt-5 grid gap-3"><Link href="/signup" className="btn">Sign up for free</Link></div>
           </nav>
         )}
       </header>

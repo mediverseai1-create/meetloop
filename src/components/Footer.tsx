@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Logo />
-          <div className="flex gap-3"><Link href="/demo" className="btn-ghost btn-sm">Schedule a demo</Link><Link href="/signup" className="btn-ghost btn-sm">Sign up for free</Link></div>
+          <div className="flex gap-3"><Link href="/signup" className="btn-ghost btn-sm">Sign up for free</Link></div>
         </div>
         <div className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-5">
           {footerColumns.map((c) => (

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { HeroTabs, FeatureTabs } from "@/components/ProductTabs";
-import { Buttons, Cta, DemoButton, Faq, IntegrationBoard, SecurityBand } from "@/components/sections";
+import { Buttons, Cta, ArrowButton, Faq, IntegrationBoard, SecurityBand } from "@/components/sections";
 import { hubs, TONE, type Color } from "@/content/product";
 import { allIntegrations } from "@/content/integrations";
 
@@ -41,7 +41,7 @@ export default function Home() {
       <section className="pb-8 pt-14 text-center lg:pt-24">
         <div className="wrap rise">
           <h1 className="h1 mx-auto max-w-[1100px]">An <em>all-in-loop</em> AI to automate <span className="text-[#eab308]">note-taking</span>, <span className="text-[#14a7ee]">scheduling</span>, <span className="text-[#a63df5]">coaching</span>, <span className="text-[#10b981]">forecasting</span>, and more</h1>
-          <div className="mt-10"><Buttons ghost="Start for free" /></div>
+          <div className="mt-10"><Buttons /></div>
           <p className="lead mx-auto mt-16 max-w-2xl !text-[22px]">Everything connected does not mean switching it all on today.<br />Begin with one job, then add the next when you are ready.</p>
         </div>
       </section>
@@ -94,7 +94,7 @@ export default function Home() {
           <Icon c={h.color} />
           <div className="mb-12 mt-6 flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-xl"><h2 className="h3">{h.name}</h2><p className="mt-4 text-lg leading-8 text-muted">{h.pitch}</p></div>
-            <DemoButton label="Learn more" href={`/${h.slug}`} />
+            <ArrowButton label="Learn more" href={`/${h.slug}`} />
           </div>
           <FeatureTabs items={h.tabs} text={TONE[h.color].text} panel={TONE[h.color].panel} />
         </div></section>
@@ -103,7 +103,7 @@ export default function Home() {
       {/* 7. Pricing cards */}
       <section className="bg-mist py-20 lg:py-28"><div className="wrap text-center">
         <h2 className="h2 mx-auto max-w-3xl">All in one, and still your choice how much to take.</h2>
-        <div className="mt-8"><DemoButton label="Explore plans" href="/pricing" /></div>
+        <div className="mt-8"><ArrowButton label="Explore plans" href="/pricing" /></div>
         <div className="mt-14 grid gap-5 text-left md:grid-cols-3">{prices.map(([c, text, when, price, tag, cta]) => (
           <div key={price} className="card flex flex-col !p-8">
             <Icon c={c as Color} size="size-12" />
@@ -174,7 +174,7 @@ export default function Home() {
       {/* 14. Support */}
       <section className="bg-mist py-20"><div className="wrap">
         <h2 className="h3 mx-auto max-w-3xl text-center">Easy to pick up on your own. Better still with a hand from us.</h2>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">{[["Onboarding and training", "Ask for a walkthrough of your own workflow, from first upload to first forecast.", "/demo", "Schedule a session"], ["Help documentation", "Short, task-based articles covering every screen in the product.", "/help", "Open help"]].map(([a, b, href, cta]) => <div key={a} className="card !p-8"><h3 className="h4">{a}</h3><p className="mt-3 text-muted">{b}</p><Link href={href} className="btn-ghost btn-sm mt-6">{cta}</Link></div>)}</div>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">{[["Onboarding and training", "Questions about setting up your own workflow, from first upload to first forecast? Send us a message.", "/contact", "Contact us"], ["Help documentation", "Short, task-based articles covering every screen in the product.", "/help", "Open help"]].map(([a, b, href, cta]) => <div key={a} className="card !p-8"><h3 className="h4">{a}</h3><p className="mt-3 text-muted">{b}</p><Link href={href} className="btn-ghost btn-sm mt-6">{cta}</Link></div>)}</div>
         <div className="mt-14"><Faq items={[["What is MeetLoop?", "A workspace that turns customer conversations into notes, tasks, record updates, coaching and a forecast, and books the next meeting."], ["Do I need a meeting bot?", "No. Upload the audio or transcript your current tool already saves."], ["Where does the AI get its information?", "From the records in your workspace. Totals in reports are calculated by the application, not generated."]]} /></div>
       </div></section>
 
